@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>占い診断</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+
+  <style>
+    body{
+      font-family:sans-serif;
+      padding:30px;
+      background:#fff5f7;
+    }
+
+    h1{
+      color:#ff4f87;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+    }
+
+    button{
+      margin-top:20px;
+      width:100%;
+      padding:15px;
+      background:#ff4f87;
+      color:white;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    #result{
+      margin-top:30px;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>恋愛占い診断</h1>
+
+<input type="text" id="name" placeholder="名前を入力">
+
+<button onclick="startFortune()">
+診断する
+</button>
+
+<div id="result"></div>
+
+<script>
+
+async function main() {
+
+  await liff.init({
+    liffId: "ここにLIFF ID"
+  });
+
+}
+
+main();
+
+function startFortune(){
+
+  const name = document.getElementById("name").value;
+
+  const results = [
+    "今日は運命的な出会いがあるかもしれません。",
+    "あなたの魅力が高まっています。",
+    "新しい恋が始まる予感です。",
+    "少し休息すると運気が上がります。"
+  ];
+
+  const random =
+    results[Math.floor(Math.random() * results.length)];
+
+  document.getElementById("result").innerHTML =
+    "<h3>" + name + "さんの結果</h3><p>" + random + "</p>";
+
+}
+
+</script>
+
+</body>
+</html>
